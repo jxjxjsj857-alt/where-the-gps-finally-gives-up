@@ -10,8 +10,18 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const ENTRY =
-  "I've rerouted you fourteen times and you're still in this field. I quit — ask the cows.";
+const SEGMENT_A = "I've rerouted you fourteen times";
+const SEGMENT_B = "and you're still in this field.";
+const SEGMENT_C = "I quit — ask the cows.";
+const ENTRY = `${SEGMENT_A} ${SEGMENT_B} ${SEGMENT_C}`;
+
+// The bounty gate is 1–200 characters; the line must stay exactly 87.
+const EXPECTED_LENGTH = 87;
+if ([...ENTRY].length !== EXPECTED_LENGTH) {
+  throw new Error(
+    `entry line is ${[...ENTRY].length} characters, expected ${EXPECTED_LENGTH}`,
+  );
+}
 
 const outDir =
   process.env.MAKEFUN_OUTPUT_DIR || process.env.OUTPUT_DIR || "/output";
